@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AETHER — Enter the Void</title>
+  <meta name="description" content="A cinematic, immersive spatial experience. Enter a world suspended between reality and the beyond." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Inter:wght@100;200;300&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════
+       CURSOR GLOW
+  ═══════════════════════════════════════ -->
+  <div id="cursor-glow" aria-hidden="true"></div>
+  <div id="cursor-dot" aria-hidden="true"></div>
+
+  <!-- ═══════════════════════════════════════
+       LOADING SCREEN
+  ═══════════════════════════════════════ -->
+  <div id="loader" aria-hidden="true">
+    <div class="loader-inner">
+      <div class="loader-line"></div>
+      <span class="loader-label">INITIALIZING VOID</span>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════
+       PARTICLE CANVAS (Antigravity Particles)
+  ═══════════════════════════════════════ -->
+  <canvas id="particle-canvas" aria-hidden="true"></canvas>
+
+  <!-- ═══════════════════════════════════════
+       MAIN SCROLL CONTAINER
+  ═══════════════════════════════════════ -->
+  <main id="main-scroll">
+
+    <!-- ─────────────── SCENE 1: THE VOID ─────────────── -->
+    <section class="scene scene-void" id="scene-void" aria-label="Opening scene — the void">
+
+      <!-- Background Layer -->
+      <div class="layer layer-bg" id="bg-layer">
+        <div class="bg-image" id="bg-img"></div>
+        <div class="bg-haze"></div>
+        <div class="bg-vignette"></div>
+      </div>
+
+      <!-- Midground Layer -->
+      <div class="layer layer-mg" id="mg-layer">
+        <div class="mg-image" id="mg-img"></div>
+        <div class="mg-glow-orb mg-orb-1"></div>
+        <div class="mg-glow-orb mg-orb-2"></div>
+        <div class="mg-haze"></div>
+      </div>
+
+      <!-- Foreground Layer -->
+      <div class="layer layer-fg" id="fg-layer">
+        <div class="fg-image" id="fg-img"></div>
+        <div class="fg-dust"></div>
+      </div>
+
+      <!-- Scene Content -->
+      <div class="scene-content" id="scene-1-content">
+        <div class="eyebrow-label" data-parallax="0.08">AETHER — 2025</div>
+        <h1 class="headline-primary" data-parallax="0.05">
+          <span class="line">Between</span>
+          <span class="line italic">worlds</span>
+        </h1>
+        <p class="sub-copy" data-parallax="0.03">
+          A spatial experience beyond the observable
+        </p>
+        <div class="scroll-indicator" id="scroll-indicator" aria-label="Scroll to explore">
+          <div class="scroll-line"></div>
+          <span>scroll</span>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ─────────────── SCENE 2: EMERGENCE ─────────────── -->
+    <section class="scene scene-emergence" id="scene-emergence" aria-label="Scene — emergence">
+
+      <div class="emergence-bg"></div>
+      <div class="emergence-rays" aria-hidden="true">
+        <div class="ray ray-1"></div>
+        <div class="ray ray-2"></div>
+        <div class="ray ray-3"></div>
+        <div class="ray ray-4"></div>
+        <div class="ray ray-5"></div>
+      </div>
+
+      <div class="emergence-content">
+        <div class="em-tag">— CHAPTER I —</div>
+        <h2 class="headline-secondary">
+          <span class="reveal-line">The gravity</span>
+          <span class="reveal-line italic">of silence</span>
+        </h2>
+        <p class="body-copy reveal-fade">
+          Some forces cannot be named. They exist at the periphery of perception —<br />
+          felt only when everything else falls away.
+        </p>
+      </div>
+
+      <!-- Floating orb sculpture -->
+      <div class="orb-sculpture" id="orb-sculpture" aria-hidden="true">
+        <div class="orb orb-core"></div>
+        <div class="orb orb-ring orb-ring-1"></div>
+        <div class="orb orb-ring orb-ring-2"></div>
+        <div class="orb orb-ring orb-ring-3"></div>
+        <div class="orb-ambient-glow"></div>
+      </div>
+
+    </section>
+
+    <!-- ─────────────── SCENE 3: THE DRIFT ─────────────── -->
+    <section class="scene scene-drift" id="scene-drift" aria-label="Scene — the drift">
+
+      <div class="drift-bg"></div>
+
+      <!-- Horizontal light bands -->
+      <div class="light-bands" aria-hidden="true">
+        <div class="band band-1"></div>
+        <div class="band band-2"></div>
+        <div class="band band-3"></div>
+      </div>
+
+      <div class="drift-content">
+        <div class="drift-tag">— CHAPTER II —</div>
+        <h2 class="headline-secondary alt">
+          <span class="reveal-line">Suspended</span>
+          <span class="reveal-line italic">in motion</span>
+        </h2>
+        <div class="stat-grid">
+          <div class="stat-item reveal-fade">
+            <span class="stat-number" data-target="∞">∞</span>
+            <span class="stat-label">Depth of field</span>
+          </div>
+          <div class="stat-item reveal-fade">
+            <span class="stat-number">0.1<em>s</em></span>
+            <span class="stat-label">Reaction latency</span>
+          </div>
+          <div class="stat-item reveal-fade">
+            <span class="stat-number">120<em>fps</em></span>
+            <span class="stat-label">Motion fidelity</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Floating crystal panels -->
+      <div class="crystal-grid" aria-hidden="true">
+        <div class="crystal crystal-1" id="crystal-1"></div>
+        <div class="crystal crystal-2" id="crystal-2"></div>
+        <div class="crystal crystal-3" id="crystal-3"></div>
+        <div class="crystal crystal-4" id="crystal-4"></div>
+      </div>
+
+    </section>
+
+    <!-- ─────────────── SCENE 4: RESOLUTION ─────────────── -->
+    <section class="scene scene-resolution" id="scene-resolution" aria-label="Scene — resolution">
+
+      <div class="resolution-bg"></div>
+
+      <div class="resolution-content">
+        <div class="res-tag">— BEYOND —</div>
+        <h2 class="headline-large">
+          <span class="reveal-line">Enter</span>
+          <span class="reveal-line italic">the void.</span>
+        </h2>
+        <p class="body-copy reveal-fade">
+          Step through the threshold. What lies beyond<br />
+          observation is yours to discover.
+        </p>
+        <a href="#" class="cta-button reveal-fade" id="cta-main" aria-label="Begin the experience">
+          <span class="cta-text">Begin</span>
+          <span class="cta-icon" aria-hidden="true">→</span>
+          <div class="cta-glow"></div>
+        </a>
+      </div>
+
+      <!-- Signature mark -->
+      <div class="signature" aria-label="AETHER brand mark">AETHER</div>
+
+    </section>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
